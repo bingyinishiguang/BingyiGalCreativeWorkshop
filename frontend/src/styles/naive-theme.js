@@ -1,0 +1,42 @@
+export const naiveOverrides = {
+  common: {
+    primaryColor: '#69b8ef',
+    primaryColorHover: '#8fc8f5',
+    primaryColorPressed: '#3777c9',
+    primaryColorSuppl: '#8fc8f5',
+    infoColor: '#8fb6d9',
+    successColor: '#3ddc97',
+    warningColor: '#e0b054',
+    errorColor: '#e2556a',
+    bodyColor: '#0b1626',
+    cardColor: '#0e1c30',
+    modalColor: '#0e1c30',
+    popoverColor: '#12233a',
+    tableColor: '#0e1c30',
+    inputColor: '#0b1626',
+    textColorBase: '#f9feff',
+    textColor1: '#f9feff',
+    textColor2: '#8fb6d9',
+    textColor3: 'rgba(143,182,217,0.6)',
+    placeholderColor: 'rgba(143,182,217,0.6)',
+    borderColor: 'rgba(105,184,239,0.22)',
+    dividerColor: 'rgba(105,184,239,0.12)',
+    borderRadius: '8px',
+    borderRadiusSmall: '6px',
+    /* 按钮/输入框四档高度对齐设计变量（--btn-xs/sm/md/lg：24/28/32/40）。
+       naive 默认中号 34px 比设计的 32px 高一截，换组件后按钮显得偏大，这里压回来。 */
+    heightTiny: '24px',
+    heightSmall: '28px',
+    heightMedium: '32px',
+    heightLarge: '40px',
+    fontFamily: '"LXGW WenKai", "Segoe UI", "Kaiti SC", "STKaiti", "KaiTi", "楷体", "Microsoft YaHei", "PingFang SC", sans-serif',
+    fontSize: '14px',
+  },
+  /* 卡片标题默认 18px 不在字阶里，压到 --fs-title 的 16px，和 h2 一致 */
+  Card: {
+    titleFontSizeSmall: '16px',
+    titleFontSizeMedium: '16px',
+    titleFontSizeLarge: '16px',
+    titleFontSizeHuge: '16px',
+  },
+}

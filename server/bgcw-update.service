@@ -1,0 +1,20 @@
+[Unit]
+Description=BGCW update check server (latest.json + feedback)
+After=network.target
+
+[Service]
+Type=simple
+User=bingyi
+Group=bingyi
+WorkingDirectory=/opt/bgcw/server
+ExecStart=/usr/bin/python3 /opt/bgcw/server/server.py --host 127.0.0.1 --port 8788
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/opt/bgcw/server
+
+[Install]
+WantedBy=multi-user.target

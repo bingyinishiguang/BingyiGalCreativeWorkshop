@@ -1,0 +1,37 @@
+[
+  {
+    "nav": "nav-draft",
+    "checked": 28,
+    "issues": [
+      {
+        "button": {
+          "id": "existing-load",
+          "text": "载入草稿"
+        },
+        "errors": [
+          "[error] Failed to load resource: the server responded with a status of 400 (Bad Request)"
+        ]
+      }
+    ]
+  },
+  {
+    "nav": "nav-story",
+    "checked": 55,
+    "issues": []
+  },
+  {
+    "nav": "nav-workbench",
+    "checked": 17,
+    "issues": []
+  },
+  {
+    "nav": "nav-assets",
+    "checked": 14,
+    "issues": []
+  },
+  {
+    "nav": "nav-tools",
+    "checked": 5,
+    "issues": []
+  }
+]

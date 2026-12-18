@@ -1,0 +1,24 @@
+# big local data
+backend/工作数据/
+backend/sprite-packs/
+backend/.venv/
+backend/dist/
+backend/build/
+backend/.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+test-fixtures/
+.workbuddy/
+__pycache__/
+*.pyc
+*.log
+
+# 临时产物
+.pytest_cache/
+*.tmp
+_audit_*.png
+frontend/_audit_*.png
+.agents/
+skills-lock.json
+backend/installer/setup.iss
+backend/installer/redist/
