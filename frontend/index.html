@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.png" />
+    <title>冰翼Gal创作工坊</title>
+    <style>
+      html, body, #app {
+        margin: 0;
+        height: 100%;
+        background: #0b1626;
+        color: #f9feff;
+        font-family: "LXGW WenKai", "Segoe UI", "Microsoft YaHei", sans-serif;
+      }
+      .boot-splash {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        color: #8fb6d9;
+        font-size: 14px;
+      }
+      .boot-spinner {
+        width: 28px;
+        height: 28px;
+        border: 2.5px solid rgba(124, 196, 255, 0.2);
+        border-top-color: #7cc4ff;
+        border-radius: 50%;
+        animation: boot-spin 0.8s linear infinite;
+      }
+      @keyframes boot-spin {
+        to { transform: rotate(360deg); }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div class="boot-splash">
+        <div class="boot-spinner" aria-hidden="true"></div>
+        <span>正在启动…</span>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

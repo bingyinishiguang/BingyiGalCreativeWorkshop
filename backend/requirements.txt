@@ -1,0 +1,20 @@
+#Runtime dependencies; update versions after regression and packaging checks.
+Pillow==12.3.0
+PySide6==6.11.2
+shiboken6==6.11.2
+pywebview==6.2.1
+pythonnet==3.1.0
+pyJianYingDraft==0.3.0
+pymediainfo==7.0.1
+imageio==2.38.0
+numpy==2.2.6
+uiautomation==2.0.29; sys_platform == 'win32'
+comtypes==1.4.17; sys_platform == 'win32'
+curl_cffi==0.17.0
+gmssl==3.2.2
+
+# 字幕识别（可选，本地中文ASR）。模型权重不进安装包，放在
+# 工作数据/SubtitleAlign/models/ 下；缺失时字幕识别页会明确报错。
+faster-whisper==1.2.1
+av==19.0.2
+huggingface_hub==2.4.0

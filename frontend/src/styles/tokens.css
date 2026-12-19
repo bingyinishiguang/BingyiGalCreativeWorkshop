@@ -1,0 +1,162 @@
+/* 霞鹜文楷的 @font-face 挪到 lxgw-wenkai.css（R46）：原来 297KB 的子集只有 1329 个字，
+   「草」「创」「坊」「绘」「材」这类常用字不在里面，浏览器只能一个字一个字退回雅黑，
+   同一行里两种字体。现在换成整字库分片，按 unicode-range 只下用到的片。 */
+
+/* 冰翼色（已锁定，2026-11-10 21:39 定住，2026-11-11 19:43 再确认）
+   提质（2026-11-12）：色板不动，只补刻度——三级表面、阴影、按钮三档、字阶。
+   数值来源：Naive UI / Arco / YesPlayMusic / 冰翼 phaseE，见 FRONTEND-POLISH.md */
+:root {
+  /* 色板 */
+  --bg: #0b1626;
+  --bg-elevated: #0e1c30;
+  --bg-soft: #081120;
+  --surface: #0e1c30;
+  --card: var(--bg-elevated);
+  --text: #f9feff;
+  --muted: #8fb6d9;
+  --faint: rgba(143, 182, 217, 0.6);
+  --accent: #69b8ef;
+  --accent-bright: #8fc8f5;
+  --accent-deep: #3777c9;
+  --accent-soft: rgba(105, 184, 239, 0.14);
+  --accent-softer: rgba(105, 184, 239, 0.08);
+  --accent-faint: rgba(105, 184, 239, 0.05);
+  --danger: #e2556a;
+  --danger-soft: rgba(226, 85, 106, 0.12);
+  --safe: #3ddc97;
+  --safe-soft: rgba(61, 220, 151, 0.12);
+  --gold: #e0b054;
+  --gold-soft: rgba(224, 176, 84, 0.14);
+  --border: rgba(105, 184, 239, 0.22);
+  --border-soft: rgba(105, 184, 239, 0.12);
+  --border-strong: #1d334c;
+
+  /* 间距阶梯：分组内用小档，组间用大档 */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 40px;
+
+  /* 圆角 */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius: var(--radius-lg);
+  --radius-pill: 999px;
+
+  /* 阴影（Naive 暗色三层黑影） */
+  --shadow-1: 0 1px 2px -2px rgba(0, 0, 0, 0.24), 0 3px 6px 0 rgba(0, 0, 0, 0.18), 0 5px 12px 4px rgba(0, 0, 0, 0.12);
+  --shadow-2: 0 3px 6px -4px rgba(0, 0, 0, 0.24), 0 6px 12px 0 rgba(0, 0, 0, 0.16), 0 9px 18px 8px rgba(0, 0, 0, 0.1);
+  --shadow-3: 0 6px 16px -9px rgba(0, 0, 0, 0.08), 0 9px 28px 0 rgba(0, 0, 0, 0.05), 0 12px 48px 16px rgba(0, 0, 0, 0.03);
+
+  /* 按钮高度（r25：补 24px 一档，给工具条小按钮 / 方形图标按钮，REPORT B7/B8） */
+  --btn-xs: 24px;
+  --btn-sm: 28px;
+  --btn-md: 32px;
+  --btn-lg: 40px;
+
+  /* 字阶 */
+  --fs-caption: 12px;
+  --fs-body-sm: 13px;
+  --fs-body: 14px;
+  --fs-title-sm: 15px;
+  --fs-title: 16px;
+  --fs-page: 20px;
+  --lh-body: 1.55;
+  --lh-tight: 1.4;
+
+  /* 字体栈：拉丁 / system-ui 在前、中文在后，数字和英文不再被雅黑渲染 */
+  --font-sans: "LXGW WenKai", "Segoe UI", "Kaiti SC", "STKaiti", "KaiTi", "楷体", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, "Microsoft YaHei Mono", monospace;
+
+  /* 动效：只用 0.1–0.3s 的 ease-out，active 瞬间取消过渡 */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 170ms;
+  --dur: 300ms;
+
+  /* 布局节奏（R35） */
+  --pad-page-x: 28px;
+  --pad-page-y: 24px;
+  --pad-page-bottom: 40px;
+  /* 内容栏宽上限（R35）：全站六页统一，页头横坐标切页不左右跳 */
+  --page-max: 1280px;
+  --surface-2: #12233a;
+  --hairline: rgba(255, 255, 255, 0.06);
+  --focus-ring: 0 0 0 3px var(--accent-soft);
+  /* 图片衬底：深色给透明立绘/表情垫底，浅色给抖音透明表情预览用 */
+  --mat-dark: #000;
+  --mat-light: #b6c4d2;
+  /* 主色底上的深字（勾选角标） */
+  --on-accent: #06121f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: 0.02em;
+}
+
+/* 字阶：标题紧、正文松；粗体只用 500/600，绝不用 700。
+   标题字间距 -0.01em（r25，REPORT T2），和正文 0.02em 拉开层级。 */
+h1 {
+  font-size: var(--fs-page);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.01em;
+  margin: 0 0 4px;
+}
+
+h2 {
+  font-size: var(--fs-title);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.01em;
+  margin: 0 0 8px;
+}
+
+h3 {
+  font-size: var(--fs-title-sm);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.01em;
+  margin: 0 0 8px;
+}
+
+/* 键盘聚焦全站统一描边，不去掉 */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* 原生 audio 播放条跟着走深色，不弹一块白底。 */
+audio {
+  color-scheme: dark;
+}
+
+/* 系统开了“减少动效”就全站一起停，不用每页各写一遍 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

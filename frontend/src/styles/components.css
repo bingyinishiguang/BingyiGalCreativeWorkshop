@@ -1,0 +1,188 @@
+/* 共享布局样式（2026-12-01 全量换 Naive UI 后只剩页面骨架和空态，控件样式交给 Naive）
+   数值来源：tokens.css 的色板和页面节奏 */
+
+/* ===== 微标签：12px + 500 + 字距 ===== */
+.eyebrow {
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+/* ===== 空状态：图标方块 + 标题 + 说明 + 按钮（r25，REPORT L6）=====
+   全站共用一处：48px 圆角 16px 图标方块（主色 8% 淡底 + 主色图标）+
+   14px 标题 + 一行 14px 说明 + 居中按钮。虚线框去掉了——
+   VoicePage / SubtitlePage / CastPage 三处本地空态本来就是无框的，这次统一成无框。 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-height: 190px;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.empty-state .empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.empty-state .empty-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.empty-state .empty-title {
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.empty-state .empty-desc {
+  font-size: var(--fs-body);
+  color: var(--muted);
+}
+
+/* 页面根：B 壳子下主区域不再统一留白，各页自己管留白。
+   设置页、占位页这种整页滚动的直接用它；工作台、项目页在自己的 scoped 样式里覆盖。
+   R35：留白改走 tokens 里的页面节奏，和 .page-pane 一致。 */
+.page {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--pad-page-y) var(--pad-page-x) var(--pad-page-bottom);
+  /* R35：内容栏宽和 .page-pane 对齐，页头横坐标切页不跳 */
+  width: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+}
+
+/* ===== 分段控件（R35）：凹槽轨道 + 胶囊选中块，替换各页自己写的 tab ===== */
+.tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  flex-shrink: 0;
+}
+
+.tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== 页面骨架（R35）：主区域每页自己滚 + 统一留白 ===== */
+.page-pane {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: var(--pad-page-y) var(--pad-page-x) var(--pad-page-bottom);
+}
+
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.page-head h1,
+.page-head h2 {
+  margin: 0;
+  font-size: var(--fs-page);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.page-head .head-tools {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   R40：全局滚动条，跟深色 UI 对齐
+   ==========================================================================
+   桌面壳是 WebView2、浏览器是 Chrome，都是 Chromium，用 ::-webkit-scrollbar
+   才有完整控制（含去掉上下箭头方块）；标准属性在 Chromium 下只能控制"粗细/颜色"，
+   去不掉箭头，所以主力走前缀伪元素。
+
+   ⚠️ 不要在这里再写 scrollbar-width / scrollbar-color：Chromium 121+ 一旦
+   出现这两个标准属性，就会忽略 ::-webkit-scrollbar，反而退回系统滚动条。
+   所以标准属性只在 @supports not 里给不认识 ::-webkit-scrollbar 的引擎（Firefox）兜底，
+   Chromium 里那个 @supports 判定为 false，整块不生效，不会把上面的规则顶掉。
+
+   用 `*::-webkit-scrollbar` 而不是裸 `::-webkit-scrollbar`：页面根 .page-pane、
+   素材库三栏的 .list-col / .preview-col、通知弹层 .pop-list、textarea 等
+   滚动容器的后代都要盖到，写成通用后代选择器最稳。
+   ⚠️ 不在这里给 html / body 设 overflow：会破坏 R35 定好的滚动链路（.main 自己 overflow:hidden，
+   滚动交给各页面根）。
+   ========================================================================== */
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+/* 轨道与转角透明：不画槽底，滚动条看起来是"浮"在深色面板上的。 */
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* 拇指：主色 #69b8ef 的透明度派生值（直接写字面量，不动 tokens.css 的色板变量）。
+   border 3px + background-clip: content-box → 视觉只有 4px 宽，但可抓宽度仍是 10px。 */
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(105, 184, 239, 0.26);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(105, 184, 239, 0.42);
+}
+
+*::-webkit-scrollbar-thumb:active {
+  background-color: rgba(105, 184, 239, 0.58);
+}
+
+/* 去掉系统默认的上下箭头方块（用户反馈里最丑的就是这两块）。 */
+*::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Firefox 等不支持 ::-webkit-scrollbar 的引擎兜底。
+   Chromium 命中不了这条 @supports，所以不影响上面的自定义滚动条。 */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(105, 184, 239, 0.35) transparent;
+  }
+}
